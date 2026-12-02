@@ -1,0 +1,7 @@
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local captures can be large; keep selected evidence screenshots in the repo.

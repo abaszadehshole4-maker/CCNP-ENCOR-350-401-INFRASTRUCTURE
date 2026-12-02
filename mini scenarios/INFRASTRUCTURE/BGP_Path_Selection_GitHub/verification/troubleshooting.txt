@@ -1,0 +1,18 @@
+# Troubleshooting runbook
+
+See `docs/05-Verification-and-Troubleshooting.md` for the full explanation.
+
+Quick sequence:
+1. `show ip interface brief`
+2. `ping <neighbor-ip>`
+3. `show ip route <neighbor-ip>`
+4. `show ip bgp summary`
+5. `show ip bgp <prefix>`
+6. `show ip route <prefix>`
+7. `show ip prefix-list` and `show route-map`
+
+Remember: `show ip bgp <prefix>` displays BGP candidate paths; `show ip route <prefix>` displays the route installed in the routing table. Seeing one next hop in the routing table is normal when BGP multipath is not configured.
+
+Soft refresh examples:
+- Inbound on R1 from R3: `clear ip bgp 10.0.13.2 soft in`
+- Outbound on R3 to R1: `clear ip bgp 10.0.13.1 soft out`

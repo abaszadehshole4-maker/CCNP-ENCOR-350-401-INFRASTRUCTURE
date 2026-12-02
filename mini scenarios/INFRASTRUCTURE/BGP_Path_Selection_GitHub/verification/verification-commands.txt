@@ -1,0 +1,40 @@
+# Verification command checklist
+
+## Interfaces and IP reachability
+show ip interface brief
+show ip interface
+show running-config | section interface
+ping <neighbor-ip>
+
+## BGP sessions
+show ip bgp summary
+show ip bgp neighbors
+show ip bgp neighbors <neighbor-ip>
+
+## BGP routes and installed route
+show ip bgp
+show ip bgp 203.0.113.0
+show ip route 203.0.113.0
+
+## Policy inspection
+show ip prefix-list
+show ip prefix-list detail
+show route-map
+show running-config | section router bgp
+
+## Per-neighbor routes
+show ip bgp neighbors 10.0.13.2 routes
+show ip bgp neighbors 10.0.13.2 received-routes
+show ip bgp neighbors 10.0.13.2 advertised-routes
+show ip bgp neighbors 10.0.14.2 routes
+show ip bgp neighbors 10.0.14.2 advertised-routes
+
+## Soft refresh (run on the correct router)
+! On R1: reprocess routes received from R3
+clear ip bgp 10.0.13.2 soft in
+! On R3: resend R3's outbound advertisements to R1
+clear ip bgp 10.0.13.1 soft out
+
+## Debug (use briefly in a lab)
+debug ip bgp
+undebug all
