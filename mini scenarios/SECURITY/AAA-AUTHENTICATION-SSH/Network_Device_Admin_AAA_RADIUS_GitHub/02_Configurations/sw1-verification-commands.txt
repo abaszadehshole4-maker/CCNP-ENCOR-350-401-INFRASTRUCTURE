@@ -1,0 +1,21 @@
+! SW1 – verification commands (privileged EXEC unless noted)
+show running-config | section aaa
+show running-config | section radius
+show running-config | section line vty
+show ip interface brief
+show vlan brief
+show ip ssh
+show users
+show radius statistics
+ping 192.168.110.10
+ping 192.168.110.139
+
+! Direct RADIUS authentication test – do not type or publish a real password in evidence.
+! Run at SW1# (privileged EXEC), not SW1(config)#:
+test aaa group radius <DOMAIN_USERNAME> <PASSWORD> legacy
+
+! Expected successful direct test:
+! User was successfully authenticated.
+
+! This direct test does not prove that the VTY/SSH path is correct.
+! Follow it with an actual SSH login from PC01 and inspect the NPS accept event.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690">
+<defs>
+  <style>
+    .h{font:700 29px Arial;fill:#172033}.sub{font:16px Arial;fill:#4b5563}.box{fill:#fff;stroke:#9ca3af;stroke-width:2;rx:16}.title{font:700 19px Arial;fill:#172033}.txt{font:15px Arial;fill:#374151}.small{font:13px Arial;fill:#4b5563}.tag{font:700 13px Arial;fill:#fff}.line{stroke:#475569;stroke-width:3;fill:none}.dash{stroke:#64748b;stroke-width:2;stroke-dasharray:8 7;fill:none}
+  </style>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+</defs>
+<rect width="1200" height="690" fill="#f8fafc"/>
+<text x="600" y="48" text-anchor="middle" class="h">Cisco Network Device Administration – AAA with RADIUS</text>
+<text x="600" y="77" text-anchor="middle" class="sub">One EVE-NG switch node · Existing VMware VMnet8 · No additional subnet</text>
+<rect x="55" y="120" width="1090" height="505" rx="25" fill="#eef2ff" stroke="#818cf8" stroke-width="2" stroke-dasharray="10 7"/>
+<rect x="80" y="135" width="1040" height="34" rx="10" fill="#4f46e5"/>
+<text x="600" y="158" text-anchor="middle" class="tag">VMware VMnet8 – 192.168.110.0/24 (existing NAT network)</text>
+<!-- PC01 -->
+<rect x="105" y="220" width="280" height="145" class="box"/>
+<rect x="105" y="220" width="280" height="38" rx="14" fill="#2563eb"/>
+<text x="245" y="245" text-anchor="middle" class="tag">PC01 – Windows 10</text>
+<text x="245" y="291" text-anchor="middle" class="title">192.168.110.139/24</text>
+<text x="245" y="321" text-anchor="middle" class="txt">Administrator: CORP\Sara</text>
+<text x="245" y="345" text-anchor="middle" class="small">SSH client (TCP 22)</text>
+<!-- DC01 -->
+<rect x="815" y="220" width="280" height="145" class="box"/>
+<rect x="815" y="220" width="280" height="38" rx="14" fill="#0f766e"/>
+<text x="955" y="245" text-anchor="middle" class="tag">DC01 – Windows Server 2022</text>
+<text x="955" y="291" text-anchor="middle" class="title">192.168.110.10/24</text>
+<text x="955" y="321" text-anchor="middle" class="txt">AD DS / DNS / NPS</text>
+<text x="955" y="345" text-anchor="middle" class="small">RADIUS server (UDP 1812/1813)</text>
+<!-- EVE cloud -->
+<rect x="475" y="235" width="250" height="90" rx="45" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="600" y="271" text-anchor="middle" class="title">EVE Cloud0 / pnet0</text>
+<text x="600" y="298" text-anchor="middle" class="small">Bridge to EVE VM adapter 1</text>
+<path d="M385 290 L475 290" class="line" marker-end="url(#arr)"/>
+<path d="M725 290 L815 290" class="line" marker-end="url(#arr)"/>
+<text x="430" y="272" text-anchor="middle" class="small">SSH</text>
+<text x="770" y="272" text-anchor="middle" class="small">RADIUS</text>
+<!-- EVE SW1 -->
+<rect x="385" y="435" width="430" height="145" class="box"/>
+<rect x="385" y="435" width="430" height="40" rx="14" fill="#475569"/>
+<text x="600" y="462" text-anchor="middle" class="tag">EVE-NG – the only emulated device node</text>
+<text x="600" y="510" text-anchor="middle" class="title">SW1 – Cisco Layer 2 Switch</text>
+<text x="600" y="540" text-anchor="middle" class="txt">SVI VLAN 110: 192.168.110.20/24</text>
+<text x="600" y="564" text-anchor="middle" class="small">SSH server + RADIUS client (NAS)</text>
+<path d="M600 325 L600 435" class="line" marker-end="url(#arr)"/>
+<text x="640" y="389" class="small">SW1 port to Cloud0</text>
+<text x="600" y="606" text-anchor="middle" class="small">Cloud0 is a connector, not another router/switch node</text>
+</svg>
