@@ -1,0 +1,15 @@
+Add your lab screenshots to this folder.
+
+Suggested filenames:
+01-server-ipconfig.png
+02-client-domain-membership.png
+03-ad-group-membership-server.png
+04-sara-whoami.png
+05-sara-token-group-membership.png
+06-iis-authentication-settings.png
+07-iis-https-binding.png
+08-browser-https-success.png
+09-iis-authorization-rules.png
+10-nonmember-access-denied.png
+
+Before publishing, hide passwords, private keys, tokens and sensitive information.
