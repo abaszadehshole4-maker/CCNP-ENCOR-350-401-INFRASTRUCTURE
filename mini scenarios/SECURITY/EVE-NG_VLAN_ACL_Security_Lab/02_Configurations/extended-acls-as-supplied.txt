@@ -1,0 +1,47 @@
+# Extended ACL commands supplied for the lab
+
+## Guest VLAN policy
+```cisco
+configure terminal
+ip access-list extended GUEST-IN
+ remark Allow Guest web access to the internal web server
+ permit tcp 192.168.30.0 0.0.0.255 host 192.168.20.10 eq 80
+ permit tcp 192.168.30.0 0.0.0.255 host 192.168.20.10 eq 443
+ remark Block all remaining Guest traffic
+ deny ip 192.168.30.0 0.0.0.255 any
+exit
+```
+
+## Admin VLAN policy
+```cisco
+ip access-list extended ADMIN-IN
+ remark Block Admin access to IT subnet
+ deny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
+ remark Block Admin access to Guest subnet
+ deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ remark Permit other destinations
+ permit ip 192.168.20.0 0.0.0.255 any
+exit
+```
+
+## Apply inbound on router VLAN subinterfaces
+The interface names below are exactly as supplied. Verify and adapt them to the actual EVE-NG router interfaces before applying.
+```cisco
+interface gigabitEthernet 0/0.20
+ ip access-group ADMIN-IN in
+exit
+
+interface gigabitEthernet 0/0.30
+ ip access-group GUEST-IN in
+exit
+end
+write memory
+```
+
+## Verification commands
+```cisco
+show ip interface gigabitEthernet 0/0.20
+show ip interface gigabitEthernet 0/0.30
+show access-lists
+show running-config | section interface
+```
