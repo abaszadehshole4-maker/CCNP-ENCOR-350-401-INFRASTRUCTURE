@@ -1,0 +1,15 @@
+Add your own EVE/GNS3 and CLI screenshots to this folder.
+
+Suggested filenames:
+01_GRE_IPsec_Topology.png
+02_R1_R2_Interface_Status.png
+03_IKEv2_SA_READY.png
+04_IPsec_SA_Encapsulation_Counters.png
+05_R1_Tunnel0_Status.png
+06_R2_Tunnel0_Status.png
+07_Tunnel_Ping_Success.png
+08_OSPF_Neighbor_FULL.png
+09_Remote_LAN_Routes.png
+10_LAN_to_LAN_Ping.png
+
+Before publishing, hide PSKs, passwords, tokens, private keys, and confidential device details.

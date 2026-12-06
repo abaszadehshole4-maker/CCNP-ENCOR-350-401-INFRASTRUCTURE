@@ -1,0 +1,28 @@
+# Check interfaces and underlay
+show ip interface brief
+show ip interface Ethernet0/0
+ping <remote-underlay-IP>
+
+# IKEv2
+show crypto ikev2 sa
+
+# IPsec – inspect endpoints, protocol, packet counters and errors
+show crypto ipsec sa
+
+# GRE
+show interface Tunnel0
+show running-config interface Tunnel0
+
+# Tunnel endpoint tests
+# R1:
+ping 10.10.10.2 source 10.10.10.1
+# R2:
+ping 10.10.10.1 source 10.10.10.2
+
+# OSPF and routes
+show ip ospf neighbor
+show ip route ospf
+show ip protocols
+
+# End-to-end tests
+# From an authorized host in LAN 1, ping a host in LAN 2, and vice versa.
