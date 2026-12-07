@@ -1,0 +1,45 @@
+! SW2 - Site B access switch
+! Assumed ports: Gi0/0 to R2, Gi0/1 to CORP PC, Gi0/2 to GUEST PC.
+! Adjust interface IDs to match your switch image.
+
+enable
+configure terminal
+hostname SW2
+
+vlan 10
+ name CORP
+exit
+vlan 20
+ name GUEST
+exit
+
+interface GigabitEthernet0/0
+ description TRUNK-TO-R2-Ethernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+exit
+
+interface GigabitEthernet0/1
+ description ACCESS-PC-CORP-B
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+exit
+
+interface GigabitEthernet0/2
+ description ACCESS-PC-GUEST-B
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+exit
+
+end
+write memory
+
+! Verification:
+! show vlan brief
+! show interfaces trunk
+! show interfaces status

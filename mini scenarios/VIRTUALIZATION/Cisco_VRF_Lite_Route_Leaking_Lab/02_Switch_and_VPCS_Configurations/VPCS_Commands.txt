@@ -1,0 +1,21 @@
+# Configure each VPCS node in its own console.
+
+# PC-CORP-A (SW1 access VLAN 10)
+ip 10.10.1.10/24 10.10.1.1
+save
+show ip
+
+# PC-GUEST-A (SW1 access VLAN 20)
+ip 192.168.10.10/24 192.168.10.1
+save
+show ip
+
+# PC-CORP-B (SW2 access VLAN 10)
+ip 10.10.2.10/24 10.10.2.1
+save
+show ip
+
+# PC-GUEST-B (SW2 access VLAN 20)
+ip 192.168.20.10/24 192.168.20.1
+save
+show ip

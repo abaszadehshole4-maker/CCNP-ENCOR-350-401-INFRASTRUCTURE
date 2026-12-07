@@ -1,0 +1,34 @@
+! R2 - PHASE 2: selective static-route leaking
+! Apply only after Phase 1 works and CLI help lists "static".
+! Each route map permits only the remote-site LAN prefix from the source VRF.
+
+enable
+configure terminal
+
+ip prefix-list R2-GUEST-REMOTE seq 5 permit 192.168.10.0/24
+ip prefix-list R2-CORP-REMOTE seq 5 permit 10.10.1.0/24
+
+route-map R2-GUEST-TO-CORP permit 10
+ match ip address prefix-list R2-GUEST-REMOTE
+exit
+
+route-map R2-CORP-TO-GUEST permit 10
+ match ip address prefix-list R2-CORP-REMOTE
+exit
+
+! CORP destination VRF imports the selected remote GUEST static route
+vrf definition CORP
+ address-family ipv4
+  route-replicate from vrf GUEST unicast static route-map R2-GUEST-TO-CORP
+ exit-address-family
+exit
+
+! GUEST destination VRF imports the selected remote CORP static route
+vrf definition GUEST
+ address-family ipv4
+  route-replicate from vrf CORP unicast static route-map R2-CORP-TO-GUEST
+ exit-address-family
+exit
+
+end
+write memory

@@ -1,0 +1,14 @@
+# Run this on the exact router image used for route leaking.
+# The route-replicate command is entered in destination-VRF address-family mode.
+
+enable
+configure terminal
+vrf definition CORP
+ address-family ipv4
+  route-replicate from vrf GUEST unicast ?
+end
+
+# Continue only if `static` appears in the available protocol options.
+# The user has already confirmed that `route-replicate ?` is recognized.
+# This check confirms static-route replication support on this exact image.
+# If `static` is not listed, STOP and check `show version`.

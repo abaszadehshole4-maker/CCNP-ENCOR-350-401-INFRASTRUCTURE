@@ -1,0 +1,22 @@
+# Run on BOTH routers before applying configurations.
+
+enable
+show version
+show ip interface brief
+
+# Confirm the image supports modern VRF syntax:
+configure terminal
+vrf definition ?
+end
+
+# Confirm the two physical interfaces used in this lab exist:
+show interfaces Ethernet0/0
+show interfaces Ethernet0/1
+
+# Assumed cabling:
+# R1 Ethernet0/0 <-> R2 Ethernet0/0 (direct inter-router trunk)
+# R1 Ethernet0/1 <-> SW1 (site A LAN trunk)
+# R2 Ethernet0/1 <-> SW2 (site B LAN trunk)
+#
+# If your image uses GigabitEthernet0/0 etc., replace interface names
+# consistently in the router configuration files.

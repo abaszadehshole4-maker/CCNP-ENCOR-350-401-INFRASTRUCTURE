@@ -1,0 +1,77 @@
+! R1 - BASE PHASE: VRF-Lite isolation with static routes
+! Assumptions: Ethernet0/0 to R2; Ethernet0/1 to SW1.
+! Check interfaces and image syntax before applying.
+! Assign vrf forwarding BEFORE ip address.
+
+enable
+configure terminal
+hostname R1
+no ip domain lookup
+ip routing
+
+vrf definition CORP
+ address-family ipv4
+ exit-address-family
+exit
+
+vrf definition GUEST
+ address-family ipv4
+ exit-address-family
+exit
+
+! Physical inter-router trunk
+interface Ethernet0/0
+ description DOT1Q-TRUNK-TO-R2
+ no ip address
+ no shutdown
+exit
+
+! CORP transit - VLAN 110
+interface Ethernet0/0.110
+ description CORP-TRANSIT-TO-R2
+ encapsulation dot1Q 110
+ vrf forwarding CORP
+ ip address 172.16.110.1 255.255.255.252
+ no shutdown
+exit
+
+! GUEST transit - VLAN 120
+interface Ethernet0/0.120
+ description GUEST-TRANSIT-TO-R2
+ encapsulation dot1Q 120
+ vrf forwarding GUEST
+ ip address 172.16.120.1 255.255.255.252
+ no shutdown
+exit
+
+! Physical LAN trunk to SW1
+interface Ethernet0/1
+ description DOT1Q-TRUNK-TO-SW1
+ no ip address
+ no shutdown
+exit
+
+! Site A CORP LAN - VLAN 10
+interface Ethernet0/1.10
+ description SITE-A-CORP-LAN
+ encapsulation dot1Q 10
+ vrf forwarding CORP
+ ip address 10.10.1.1 255.255.255.0
+ no shutdown
+exit
+
+! Site A GUEST LAN - VLAN 20
+interface Ethernet0/1.20
+ description SITE-A-GUEST-LAN
+ encapsulation dot1Q 20
+ vrf forwarding GUEST
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+exit
+
+! Remote LAN routes remain inside their own VRFs
+ip route vrf CORP 10.10.2.0 255.255.255.0 172.16.110.2
+ip route vrf GUEST 192.168.20.0 255.255.255.0 172.16.120.2
+
+end
+write memory

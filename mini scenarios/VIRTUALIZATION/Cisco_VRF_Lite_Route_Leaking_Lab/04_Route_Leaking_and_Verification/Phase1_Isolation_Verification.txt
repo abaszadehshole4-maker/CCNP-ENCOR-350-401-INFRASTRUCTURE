@@ -1,0 +1,66 @@
+# PHASE 1 - VERIFY ISOLATION BEFORE ROUTE LEAKING
+
+## Switch checks (run on SW1 and SW2)
+show vlan brief
+show interfaces trunk
+show interfaces status
+
+Expected:
+- VLAN 10 named CORP.
+- VLAN 20 named GUEST.
+- Router uplink trunking VLANs 10 and 20.
+- PC-facing ports in the correct access VLAN.
+
+## Router checks (run on R1 and R2)
+show vrf
+show ip interface brief
+show running-config | section interface Ethernet
+
+## Routing tables
+show ip route vrf CORP
+show ip route vrf GUEST
+
+R1 expected:
+- CORP connected: 172.16.110.0/30 and 10.10.1.0/24.
+- CORP static: 10.10.2.0/24 via 172.16.110.2.
+- GUEST connected: 172.16.120.0/30 and 192.168.10.0/24.
+- GUEST static: 192.168.20.0/24 via 172.16.120.2.
+
+R2 expected:
+- CORP connected: 172.16.110.0/30 and 10.10.2.0/24.
+- CORP static: 10.10.1.0/24 via 172.16.110.1.
+- GUEST connected: 172.16.120.0/30 and 192.168.20.0/24.
+- GUEST static: 192.168.10.0/24 via 172.16.120.1.
+
+## Transit ping tests
+R1:
+ping vrf CORP 172.16.110.2
+ping vrf GUEST 172.16.120.2
+
+R2:
+ping vrf CORP 172.16.110.1
+ping vrf GUEST 172.16.120.1
+
+Expected: all four transit pings succeed.
+
+## End-to-end same-VRF tests
+From PC-CORP-A:
+ping 10.10.1.1
+ping 10.10.2.10
+
+From PC-GUEST-A:
+ping 192.168.10.1
+ping 192.168.20.10
+
+Expected: remote same-VRF pings succeed.
+
+## Cross-VRF isolation tests (before route leaking)
+From PC-CORP-A:
+ping 192.168.10.10
+ping 192.168.20.10
+
+From PC-GUEST-A:
+ping 10.10.1.10
+ping 10.10.2.10
+
+Expected: cross-VRF tests fail because no opposite-VRF routes have been leaked.

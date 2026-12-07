@@ -1,0 +1,80 @@
+# Troubleshooting
+
+## 1. Physical interface or subinterface down
+show ip interface brief
+show interfaces Ethernet0/0
+show interfaces Ethernet0/1
+show interfaces Ethernet0/0.110
+show interfaces Ethernet0/0.120
+show interfaces Ethernet0/1.10
+show interfaces Ethernet0/1.20
+
+Check cabling, physical parent status, interface names and matching VLAN IDs.
+
+## 2. Switch trunk does not pass VLANs
+On SW1/SW2:
+show vlan brief
+show interfaces trunk
+show interfaces status
+
+Make sure the router uplink is a trunk and permits VLANs 10 and 20. Make sure client ports are access ports in the intended VLAN.
+
+## 3. VRF interface assignment issue
+`vrf forwarding` can remove an IP address already configured on the interface. Use the order:
+1. encapsulation dot1Q <VLAN>
+2. vrf forwarding <VRF>
+3. ip address <IP> <MASK>
+
+## 4. Static route missing
+show ip route vrf CORP
+show ip route vrf GUEST
+
+Confirm the static route is configured in the correct VRF and its next hop is reachable in that VRF.
+
+## 5. Route replication command rejected
+Run:
+show version
+
+Then inspect:
+configure terminal
+vrf definition CORP
+ address-family ipv4
+  route-replicate from vrf GUEST unicast ?
+
+If `static` is not listed, stop. The image may not support static-route replication using this syntax.
+
+## 6. Route not replicated
+Check:
+show ip prefix-list
+show route-map
+show ip route vrf CORP
+show ip route vrf GUEST
+
+Confirm:
+- The source VRF contains the expected static route.
+- The prefix-list exactly matches that remote LAN network.
+- The route-map is applied to the correct source VRF and destination VRF.
+- The route-replicate command uses the correct source VRF and protocol.
+
+## 7. Rollback of route replication
+Remove the route-replicate statements from each destination VRF using the `no` form. Example on R1:
+
+configure terminal
+vrf definition CORP
+ address-family ipv4
+  no route-replicate from vrf GUEST unicast static route-map R1-GUEST-TO-CORP
+ exit-address-family
+exit
+
+vrf definition GUEST
+ address-family ipv4
+  no route-replicate from vrf CORP unicast static route-map R1-CORP-TO-GUEST
+ exit-address-family
+exit
+end
+
+On R2, use the same commands with the R2 route-map names.
+
+Remove route maps and prefix lists only after confirming they are no longer referenced.
+
+Do not erase the base VRF configuration unless you intend to rebuild the lab.

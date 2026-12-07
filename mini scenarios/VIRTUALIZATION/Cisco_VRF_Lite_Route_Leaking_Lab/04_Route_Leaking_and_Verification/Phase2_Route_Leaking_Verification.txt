@@ -1,0 +1,46 @@
+# PHASE 2 - VERIFY CONTROLLED ROUTE LEAKING
+
+## Check route maps and prefix lists (R1 and R2)
+show ip prefix-list
+show route-map
+
+## Check routing tables (R1 and R2)
+show ip route vrf CORP
+show ip route vrf GUEST
+
+Expected on R1:
+- CORP table receives 192.168.20.0/24 from GUEST.
+- GUEST table receives 10.10.2.0/24 from CORP.
+
+Expected on R2:
+- CORP table receives 192.168.10.0/24 from GUEST.
+- GUEST table receives 10.10.1.0/24 from CORP.
+
+Look for the `+` replicated-route indicator where supported by the platform. Cisco documentation uses `+` to identify a replicated route. Exact display can vary by software release.
+
+## Cross-VRF, cross-site tests (should now succeed)
+From PC-CORP-A:
+ping 192.168.20.10
+
+From PC-GUEST-A:
+ping 10.10.2.10
+
+From PC-CORP-B:
+ping 192.168.10.10
+
+From PC-GUEST-B:
+ping 10.10.1.10
+
+## Same-site cross-VRF tests (should remain unsuccessful)
+From PC-CORP-A:
+ping 192.168.10.10
+
+From PC-GUEST-A:
+ping 10.10.1.10
+
+Why:
+- Route maps only permit remote-site static routes.
+- Connected routes for the local opposite-VRF LANs are not being replicated.
+- This demonstrates selective, rather than unrestricted, route leaking.
+
+Route leaking adds routing reachability. Use ACLs or firewall policy if you need to restrict applications, ports or individual hosts.
