@@ -1,0 +1,22 @@
+! R8 - External BGP AS 65020
+! Core link and loopback based on the user's supplied R8 output.
+!
+configure terminal
+ interface Ethernet0/0
+  description TO-R3-AS65001
+  ip address 10.0.38.2 255.255.255.252
+  no shutdown
+ exit
+ interface Loopback0
+  ip address 198.51.100.1 255.255.255.0
+ exit
+ router bgp 65020
+  bgp log-neighbor-changes
+  neighbor 10.0.38.1 remote-as 65001
+  network 198.51.100.0 mask 255.255.255.0
+ exit
+end
+!
+! Verify:
+! show ip bgp summary
+! show ip bgp

@@ -1,0 +1,28 @@
+! R4 - EIGRP AS 100 branch router
+! PROPOSED interface mapping: E0/0 to R3, E0/1 to VPC-EIGRP LAN.
+! Confirm ports and addresses before applying.
+!
+configure terminal
+ interface Ethernet0/0
+  description TO-R3-EIGRP-AS100
+  ip address 10.0.34.2 255.255.255.252
+  no shutdown
+ exit
+ interface Ethernet0/1
+  description EIGRP-BRANCH-LAN
+  ip address 192.168.40.1 255.255.255.0
+  no shutdown
+ exit
+ router eigrp 100
+  eigrp router-id 4.4.4.4
+  network 10.0.34.0 0.0.0.3
+  network 192.168.40.0 0.0.0.255
+  passive-interface Ethernet0/1
+  no auto-summary
+ exit
+end
+!
+! Verify:
+! show ip eigrp neighbors
+! show ip eigrp topology
+! show ip route eigrp

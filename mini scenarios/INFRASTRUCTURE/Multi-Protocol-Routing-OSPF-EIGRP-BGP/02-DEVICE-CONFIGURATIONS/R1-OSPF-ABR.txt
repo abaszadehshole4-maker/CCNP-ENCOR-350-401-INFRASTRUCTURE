@@ -1,0 +1,26 @@
+! R1 - OSPF Area Border Router (ABR)
+! PROPOSED interface mapping: E0/0 to R2, E0/1 to R5.
+! Confirm ports and addresses before applying.
+!
+configure terminal
+ interface Ethernet0/0
+  description TO-R2-AREA0
+  ip address 10.0.12.1 255.255.255.252
+  no shutdown
+ exit
+ interface Ethernet0/1
+  description TO-R5-AREA10
+  ip address 10.0.15.1 255.255.255.252
+  no shutdown
+ exit
+ router ospf 10
+  router-id 1.1.1.1
+  network 10.0.12.0 0.0.0.3 area 0
+  network 10.0.15.0 0.0.0.3 area 10
+ exit
+end
+!
+! Verify:
+! show ip ospf neighbor
+! show ip ospf interface brief
+! show ip route ospf

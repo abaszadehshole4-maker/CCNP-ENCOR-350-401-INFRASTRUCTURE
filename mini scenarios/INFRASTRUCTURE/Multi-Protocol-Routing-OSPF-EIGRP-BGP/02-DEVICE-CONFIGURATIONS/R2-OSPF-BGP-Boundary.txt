@@ -1,0 +1,52 @@
+! R2 - OSPF Area 0 / BGP AS 65001 redistribution boundary
+! Existing interface/IPs and BGP neighbor statements are based on the user's lab output.
+! Do not remove the working BGP neighbor configuration.
+!
+configure terminal
+!
+! R2 E0/0 is confirmed as 10.0.12.2/30.
+interface Ethernet0/0
+ description TO-R1-OSPF-AREA0
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+exit
+!
+! First define filters and route-maps.
+! Exclude the OSPF-side LAN from being sent back into OSPF via BGP.
+ip prefix-list OSPF-LOCAL seq 5 permit 192.168.10.0/24
+!
+route-map BGP-TO-OSPF deny 5
+ match ip address prefix-list OSPF-LOCAL
+route-map BGP-TO-OSPF permit 10
+ set tag 65001
+!
+! Deny OSPF routes that were originally injected from BGP (tag 65001).
+route-map OSPF-TO-BGP deny 5
+ match tag 65001
+route-map OSPF-TO-BGP permit 10
+!
+router ospf 10
+ router-id 2.2.2.2
+ network 10.0.12.0 0.0.0.3 area 0
+ passive-interface default
+ no passive-interface Ethernet0/0
+ redistribute bgp 65001 subnets route-map BGP-TO-OSPF
+exit
+!
+! Preserve the existing BGP neighbors and loopback network statement.
+router bgp 65001
+ bgp log-neighbor-changes
+ network 192.168.2.2 mask 255.255.255.255
+ neighbor 10.0.23.2 remote-as 65001
+ neighbor 10.0.23.2 next-hop-self
+ neighbor 10.0.27.2 remote-as 65010
+ redistribute ospf 10 route-map OSPF-TO-BGP
+exit
+end
+!
+! Verify:
+! show ip ospf neighbor
+! show ip route ospf
+! show ip bgp
+! show route-map
+! show ip prefix-list

@@ -1,0 +1,55 @@
+! R3 - EIGRP AS 100 / BGP AS 65001 redistribution boundary
+! Existing R3 interface/IPs and BGP neighbors are based on the user's lab output.
+! Do not remove the working BGP neighbor configuration.
+!
+configure terminal
+!
+! R3 E0/1 is confirmed as 10.0.34.1/30.
+interface Ethernet0/1
+ description TO-R4-EIGRP-AS100
+ ip address 10.0.34.1 255.255.255.252
+ no shutdown
+exit
+!
+! Exclude the EIGRP-side LAN from being sent back into EIGRP via BGP.
+ip prefix-list EIGRP-LOCAL seq 5 permit 192.168.40.0/24
+!
+! Routes imported from BGP into EIGRP receive tag 65001.
+route-map BGP-TO-EIGRP deny 5
+ match ip address prefix-list EIGRP-LOCAL
+route-map BGP-TO-EIGRP permit 10
+ set tag 65001
+!
+! Do not redistribute tagged BGP-originated EIGRP routes back into BGP.
+route-map EIGRP-TO-BGP deny 5
+ match tag 65001
+route-map EIGRP-TO-BGP permit 10
+!
+router eigrp 100
+ eigrp router-id 3.3.3.3
+ network 10.0.34.0 0.0.0.3
+ passive-interface default
+ no passive-interface Ethernet0/1
+ no auto-summary
+ ! Classic EIGRP requires a seed metric for redistributed BGP routes.
+ redistribute bgp 65001 metric 100000 100 255 1 1500 route-map BGP-TO-EIGRP
+exit
+!
+! Preserve the existing BGP neighbors and loopback network statement.
+router bgp 65001
+ bgp log-neighbor-changes
+ network 192.168.3.3 mask 255.255.255.255
+ neighbor 10.0.23.1 remote-as 65001
+ neighbor 10.0.23.1 next-hop-self
+ neighbor 10.0.38.2 remote-as 65020
+ redistribute eigrp 100 route-map EIGRP-TO-BGP
+exit
+end
+!
+! Verify:
+! show ip eigrp neighbors
+! show ip eigrp topology
+! show ip route eigrp
+! show ip bgp
+! show route-map
+! show ip prefix-list

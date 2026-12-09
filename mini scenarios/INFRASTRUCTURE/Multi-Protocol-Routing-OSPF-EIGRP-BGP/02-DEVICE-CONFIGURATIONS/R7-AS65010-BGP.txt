@@ -1,0 +1,22 @@
+! R7 - External BGP AS 65010
+! Core link and loopback based on the user's supplied R7 output.
+!
+configure terminal
+ interface Ethernet0/0
+  description TO-R2-AS65001
+  ip address 10.0.27.2 255.255.255.252
+  no shutdown
+ exit
+ interface Loopback0
+  ip address 203.0.113.1 255.255.255.0
+ exit
+ router bgp 65010
+  bgp log-neighbor-changes
+  neighbor 10.0.27.1 remote-as 65001
+  network 203.0.113.0 mask 255.255.255.0
+ exit
+end
+!
+! Verify:
+! show ip bgp summary
+! show ip bgp
