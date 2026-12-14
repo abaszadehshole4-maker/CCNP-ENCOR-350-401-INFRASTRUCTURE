@@ -1,0 +1,13 @@
+! R6 - ISP ROUTER
+! Template only. Proposed address; check for conflicts first.
+!
+configure terminal
+interface GigabitEthernet0/0
+ description TO-EXISTING-FTD-OUTSIDE-SWITCH
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+exit
+end
+!
+! Do not configure G0/1, a default route, or NAT until the upstream
+! EVE Cloud mapping, addressing method, and gateway are known.

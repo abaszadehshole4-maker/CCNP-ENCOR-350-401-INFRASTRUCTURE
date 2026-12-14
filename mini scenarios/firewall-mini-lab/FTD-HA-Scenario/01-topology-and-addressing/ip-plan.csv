@@ -1,0 +1,15 @@
+Device,Interface,Role,IP_or_Subnet,Status,Notes
+FTD1,Management0/0,Management,203.0.113.130,User-verified,Latest direct confirmation by user; older outputs/drawing differ
+FTD2,Management0/0,Management,192.168.136.132,From source drawing - verify,Not directly reconfirmed by user
+FTD1,GigabitEthernet0/0,Inside,10.10.10.1,User-confirmed,
+FTD2,GigabitEthernet0/0,Inside,10.10.10.2,User-confirmed,
+FTD1,GigabitEthernet0/1,HA Failover,TBD,Role confirmed - IP pending,Do not reuse or relabel as spare
+FTD2,GigabitEthernet0/1,HA Failover,TBD,Role confirmed - IP pending,Do not reuse or relabel as spare
+FTD1,GigabitEthernet0/2,HA Stateful,TBD,Role confirmed - IP pending,Do not reuse or relabel as spare
+FTD2,GigabitEthernet0/2,HA Stateful,TBD,Role confirmed - IP pending,Do not reuse or relabel as spare
+FTD1,GigabitEthernet0/3,Outside,192.168.1.2/24,From source drawing - verify,Existing outside switch segment is shown as 192.168.1.0/24
+FTD2,GigabitEthernet0/3,Outside,TBD,Needs confirmation,Original drawing labels 192.168.3.0/24 which conflicts with outside segment
+R6,GigabitEthernet0/0,To Outside switch,192.168.1.1/24,Proposed,Do not configure until checking for address conflicts
+R6,GigabitEthernet0/1,Upstream to EVE Cloud,TBD,Pending mapping,Cloud0-Cloud9 mapping/address/gateway unknown
+Outside segment,NA,WAN subnet,192.168.1.0/24,From source drawing,Confirm all Outside interface addresses belong to this segment
+Inside segment,NA,Inside subnet,10.10.10.0/24,Derived from user-confirmed Inside addresses,Confirm mask on both devices
