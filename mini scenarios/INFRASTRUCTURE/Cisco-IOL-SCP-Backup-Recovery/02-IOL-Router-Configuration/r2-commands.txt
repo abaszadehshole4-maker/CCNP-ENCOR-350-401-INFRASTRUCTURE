@@ -1,0 +1,22 @@
+show ip interface brief
+ping 192.168.110.10
+show ip route
+configure terminal
+ip domain-name corp.local
+crypto key generate rsa
+# Enter 2048 when prompted for modulus size
+ip scp server enable
+end
+show running-config | include ip scp
+show ip ssh
+copy running-config scp:
+# Host: 192.168.110.10
+# Username: Administrator
+# Destination: C:/Network-Backups/R2/R2-running-config.txt
+copy running-config startup-config
+# Press Enter at the default destination filename prompt
+show startup-config
+copy startup-config scp:
+# Host: 192.168.110.10
+# Username: Administrator
+# Destination: C:/Network-Backups/R2/R2-startup-config.txt
