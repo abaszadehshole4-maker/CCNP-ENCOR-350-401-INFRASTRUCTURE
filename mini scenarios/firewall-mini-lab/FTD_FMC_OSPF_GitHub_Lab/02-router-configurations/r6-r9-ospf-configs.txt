@@ -1,0 +1,52 @@
+====================================================================
+R6 CONFIGURATION — PROCESS 10, AREA 0
+====================================================================
+
+! Verify actual interface names and IP addresses before applying.
+! Expected:
+! Ethernet0/0 = 192.168.1.1/24 (toward FTD G0/1)
+! Ethernet0/1 = 172.16.12.1/30 (toward R9 Ethernet0/0)
+
+configure terminal
+!
+router ospf 10
+ router-id 10.255.255.6
+ network 192.168.1.0 0.0.0.255 area 0
+ network 172.16.12.0 0.0.0.3 area 0
+end
+write memory
+
+====================================================================
+R9 CONFIGURATION — PROCESS 10, AREA 0
+====================================================================
+
+! Verify actual interface names and IP addresses before applying.
+! Expected:
+! Ethernet0/0 = 172.16.12.2/30 (toward R6 Ethernet0/1)
+! Loopback0   = 198.51.100.1/32
+
+configure terminal
+!
+router ospf 10
+ router-id 10.255.255.9
+ network 172.16.12.0 0.0.0.3 area 0
+ network 198.51.100.1 0.0.0.0 area 0
+ passive-interface Loopback0
+end
+write memory
+
+====================================================================
+NOTES
+====================================================================
+
+1. The OSPF process number 10 is local to each IOS router. It does not
+   have to match FTD's FMC OSPF Process 1.
+2. `passive-interface Loopback0` suppresses OSPF hellos on the loopback,
+   while its connected /32 prefix remains advertised by OSPF.
+3. Do not reapply these commands blindly if the configuration already
+   exists. Check first with:
+       show running-config | section router ospf
+       show ip interface brief
+4. The R6 static route previously reported for 10.10.10.0/24 is not
+   removed by this OSPF configuration. Preserve it until the OSPF
+   external advertisement has been verified.
