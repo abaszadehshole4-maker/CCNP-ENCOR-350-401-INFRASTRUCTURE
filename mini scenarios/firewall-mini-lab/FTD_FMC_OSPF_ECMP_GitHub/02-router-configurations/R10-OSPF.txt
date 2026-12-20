@@ -1,0 +1,19 @@
+! R10 – ISP2 – OSPF Area 0
+! Interfaces assumed from the lab:
+! Ethernet0/0 = 192.168.2.1/30 toward FTD G0/2
+! Ethernet0/1 = 172.16.29.1/30 toward R9
+
+configure terminal
+router ospf 10
+ router-id 10.255.255.10
+ network 192.168.2.0 0.0.0.3 area 0
+ network 172.16.29.0 0.0.0.3 area 0
+end
+write memory
+
+! Verification
+show ip interface brief
+show ip ospf neighbor
+show ip route ospf
+show ip route 198.51.100.1
+show ip ospf interface

@@ -1,0 +1,27 @@
+! R9 – remote router – OSPF Area 0
+! Known interfaces/networks:
+! Ethernet0/0 = 172.16.12.2/30 toward R6 Ethernet0/1
+! <R9-interface-to-R10> = 172.16.29.2/30 toward R10 Ethernet0/1
+! Loopback0 = 198.51.100.1/32
+!
+! The actual R9 interface name facing R10 was not supplied.
+! The OSPF network statement below enables OSPF on that subnet when
+! the interface address/mask is configured correctly.
+
+configure terminal
+router ospf 10
+ router-id 10.255.255.9
+ network 172.16.12.0 0.0.0.3 area 0
+ network 172.16.29.0 0.0.0.3 area 0
+ network 198.51.100.1 0.0.0.0 area 0
+end
+write memory
+
+! Verification
+show ip interface brief
+show ip ospf neighbor
+show ip route ospf
+show ip route 10.10.10.0
+show ip route 10.20.20.0
+show ip route 10.30.30.0
+show ip ospf interface
