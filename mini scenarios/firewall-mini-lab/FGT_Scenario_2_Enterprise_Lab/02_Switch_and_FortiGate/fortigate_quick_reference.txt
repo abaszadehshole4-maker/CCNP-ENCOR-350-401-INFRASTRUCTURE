@@ -1,0 +1,40 @@
+FORTIGATE QUICK REFERENCE – SCENARIO 2
+
+Check status and interfaces
+---------------------------
+get system status
+get system interface
+show system interface
+get router info routing-table all
+
+Check NAT mode and Central NAT
+------------------------------
+show full-configuration system settings
+
+Expected for this exercise:
+set opmode nat
+set ngfw-mode profile-based
+set central-nat disable
+
+Check firewall policies
+-----------------------
+show firewall policy
+
+Ping tests from FGT
+------------------
+execute ping 192.168.1.1
+
+Show traffic logs (memory logging must be enabled/supported)
+------------------------------------------------------------
+execute log filter reset all
+execute log filter device memory
+execute log filter category traffic
+execute log filter field srcip 10.10.10.10
+execute log filter view-lines 20
+execute log display
+
+Live capture
+------------
+diagnose sniffer packet any 'host 10.10.10.10' 4 50 l
+
+Stop live capture with Ctrl+C.
